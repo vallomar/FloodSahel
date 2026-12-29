@@ -1,0 +1,42 @@
+seed: 42
+mlflow_uri: sqlite:///mlflow.db
+
+detection:
+  data_dir: data/raw/sen1floods11
+  # Split by flood EVENT, never by chip: chips of one event share the same scene.
+  # The official Sen1Floods11 train/valid/test lists mix chips of the same events,
+  # so they are not used here.
+  val_events: [Nigeria, Spain]
+  test_events: [Bolivia, Somalia]
+  encoder: resnet34
+  encoder_weights: imagenet   # "none" = train from scratch
+  crop: 256
+  batch_size: 8
+  epochs: 60
+  patience: 10
+  lr: 0.0005
+  weight_decay: 0.01
+  workers: 2
+  out_dir: models/detection
+  metrics: reports/metrics/detection.json
+
+forecasting:
+  raw_dir: data/raw/forecasting
+  dataset: data/processed/mauritania_forecasting.parquet
+  thresholds: data/processed/hazard_thresholds.json
+  start: "2000-01-01"
+  end: "2024-12-31"
+  train_end: "2016-12-31"
+  val_end: "2019-12-31"
+  river_quantile: 0.95      # of daily discharge, training years only
+  rain_quantile: 0.90       # of wet days (>= 1 mm), training years only; 0.99 left no validation events
+  horizons: [1, 2, 3]
+  sequence: 30
+  hidden: 64
+  dropout: 0.2
+  batch_size: 256
+  epochs: 40
+  patience: 6
+  lr: 0.001
+  out_dir: models/forecasting
+  metrics: reports/metrics/forecasting.json

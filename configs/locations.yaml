@@ -1,0 +1,16 @@
+# Town coordinates are approximate (about 0.05 degree) and MUST be checked against
+# OpenStreetMap before publication. For river sites the ingestion script moves the
+# point to the neighbouring GloFAS cell with the highest mean discharge, because the
+# town itself usually falls beside the modelled river channel.
+locations:
+  - {id: rosso,      name: Rosso,      wilaya: Trarza,     lat: 16.51, lon: -15.81, hazards: [river, rain], upstream: bakel}
+  # GloFAS v4 routes the Senegal River about 67 km south of the real Boghé (checked on the
+  # September 2010 discharge grid), so the cell is set by hand on the modelled channel.
+  - {id: boghe,      name: Boghé,      wilaya: Brakna,     lat: 17.03, lon: -14.27, hazards: [river, rain], upstream: bakel, river_cell: [16.425, -14.275]}
+  - {id: kaedi,      name: Kaédi,      wilaya: Gorgol,     lat: 16.15, lon: -13.50, hazards: [river, rain], upstream: bakel}
+  - {id: gouraye,    name: Gouraye,    wilaya: Guidimakha, lat: 14.90, lon: -12.45, hazards: [river, rain], upstream: kayes}
+  - {id: kiffa,      name: Kiffa,      wilaya: Assaba,     lat: 16.62, lon: -11.40, hazards: [rain], upstream: null}
+  - {id: nouakchott, name: Nouakchott, wilaya: Nouakchott, lat: 18.08, lon: -15.97, hazards: [rain], upstream: null}
+  # Upstream predictors only, outside Mauritania: no target is built for them.
+  - {id: bakel,      name: Bakel (SN), wilaya: null,       lat: 14.90, lon: -12.46, hazards: [], upstream: null}
+  - {id: kayes,      name: Kayes (ML), wilaya: null,       lat: 14.45, lon: -11.44, hazards: [], upstream: null}

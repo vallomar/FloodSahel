@@ -1,0 +1,13 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.env
+mlflow.db
+mlruns/
+mlartifacts/
+data/raw/
+data/interim/
+data/processed/
+models/

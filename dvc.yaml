@@ -1,0 +1,48 @@
+stages:
+  ingest_detection:
+    cmd: python -m floodsahel.detection.ingest
+    deps: [src/floodsahel/detection/ingest.py]
+    outs:
+      - data/raw/sen1floods11: {persist: true}
+  train_detection:
+    cmd: python -m floodsahel.detection.train
+    deps:
+      - data/raw/sen1floods11
+      - src/floodsahel/detection/data.py
+      - src/floodsahel/detection/model.py
+      - src/floodsahel/detection/train.py
+    params: [seed, detection]
+    outs: [models/detection]
+    metrics:
+      - reports/metrics/detection.json: {cache: false}
+
+  ingest_forecasting:
+    cmd: python -m floodsahel.forecasting.ingest
+    deps: [src/floodsahel/forecasting/ingest.py, configs/locations.yaml]
+    params: [forecasting.start, forecasting.end]
+    outs:
+      - data/raw/forecasting: {persist: true}
+  prepare_forecasting:
+    cmd: python -m floodsahel.forecasting.features
+    deps:
+      - data/raw/forecasting
+      - src/floodsahel/forecasting/features.py
+      - configs/locations.yaml
+    params:
+      - forecasting.train_end
+      - forecasting.val_end
+      - forecasting.river_quantile
+      - forecasting.rain_quantile
+      - forecasting.horizons
+    outs:
+      - data/processed/mauritania_forecasting.parquet
+      - data/processed/hazard_thresholds.json
+  train_forecasting:
+    cmd: python -m floodsahel.forecasting.train
+    deps:
+      - data/processed/mauritania_forecasting.parquet
+      - src/floodsahel/forecasting/train.py
+    params: [seed, forecasting]
+    outs: [models/forecasting]
+    metrics:
+      - reports/metrics/forecasting.json: {cache: false}
