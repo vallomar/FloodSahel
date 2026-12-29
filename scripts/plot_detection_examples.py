@@ -27,7 +27,7 @@ for ev in ("Bolivia", "Somalia"):
             p = torch.sigmoid(net(torch.tensor(img[None])))[0, 0].numpy() >= cfg["threshold"]
         s = scores(confusion(p, lab))
         rows.append((r.chip, img, lab, p, s))
-        print(r.chip, "water", s["tp"] + s["fn"], "fp", s["fp"], "iou", None if s["iou"] is None else round(s["iou"], 2))
+        print(r.chip, "water px", s["tp"] + s["fn"], "false water px", s["fp"], "iou", s["iou"])
     # the chip with the most errors in Somalia, the one with the most water in Bolivia
     key = (lambda q: q[4]["fp"] + q[4]["fn"]) if ev == "Somalia" else (lambda q: q[4]["tp"] + q[4]["fn"])
     picks.append(max(rows, key=key))
