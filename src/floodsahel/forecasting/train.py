@@ -27,7 +27,6 @@ from torch import nn
 from floodsahel.common import git_commit, load_params, seed_everything, write_json
 from floodsahel.forecasting.features import FEATURES
 
-
 BASELINES = ("persistence", "trend", "climatology")
 MIN_GAIN = 1.10  # relative gain in validation onset PR-AUC
 
