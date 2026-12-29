@@ -28,7 +28,26 @@ it forecasts dangerous river levels and heavy rain up to 72 hours ahead.
 | MLflow | Tracking works locally; registry not started |
 | API, Gradio app, Docker, monitoring, retraining, agent | Not started |
 
-<!-- DETECTION -->
+## Results: water detection
+
+First training of the U-Net: 15 epochs on a CPU, starting from ImageNet weights, 357 chips from 7 flood events.
+Nigeria and Spain were used for validation. Bolivia and Somalia were never seen before the final test.
+
+| Test event | U-Net IoU | U-Net F1 | Otsu threshold IoU | Otsu F1 |
+|---|---|---|---|---|
+| Bolivia (15 chips) | **0.68** | 0.81 | 0.38 | 0.55 |
+| Somalia (26 chips) | **0.24** | 0.39 | 0.10 | 0.19 |
+| Both | **0.42** | 0.59 | 0.19 | 0.32 |
+
+The U-Net clearly beats the simple threshold, but **it is weak on dry land**. In Somalia only 32 % of the pixels
+it calls water are water. The likely cause is visible below: dry, smooth ground is as dark as water on radar.
+Mauritania is also dry, so the same problem should be expected there. It has to be measured on local images.
+
+![Radar image, reference and U-Net errors for one Bolivia chip and one Somalia chip](reports/figures/detection_test_examples.png)
+
+Numbers: [detection_cpu15.json](reports/metrics/detection_cpu15.json) (same settings as `params.yaml`, except
+15 epochs and patience 6). The full 60-epoch GPU run has not been done yet.
+
 
 ## Results: forecasting
 
